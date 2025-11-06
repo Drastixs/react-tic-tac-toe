@@ -1,0 +1,25 @@
+.tic-cell{
+    display: flex;
+    background-color: grey;
+    justify-content: center;
+    align-items: center;
+     
+}
+
+.tic-cell:hover {
+    background-color: darkgrey;
+}
+
+.tic-cell:hover.filled{
+    background-color:grey;
+}
+
+
+
+.tic-cell img {
+    width: 80%;
+    height: 80%;
+    background: rgba(0,0,0,0);
+    border:none;
+    outline:none;
+}

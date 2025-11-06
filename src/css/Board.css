@@ -1,0 +1,59 @@
+:root{
+    /*board attributes*/
+    --board-padding: 30px;
+    --board-aspect: 500px;
+    --board-gap: 20px;
+
+    /*used for win line positions*/
+    --cell-size: calc( (var(--board-aspect) - 2*var(--board-gap)) / 3);
+    --top-px: calc(var(--board-padding) + var(--cell-size) * 0.5 );
+    --mid-px: calc(var(--board-aspect) / 2);
+    --end-px: calc(var(--board-padding) + var(--cell-size) * 2.5);/*values just work for percentages*/
+
+    /*win line attributes*/
+    --win-line-padding: 50px;
+    --win-line-length: calc(var(--board-aspect) + 2*var(--win-line-padding));
+    --win-line-diag-length: calc(var(--win-line-length) * 1.4);/*approx sqrt(2), little less so when rotated, line doesn't cross over cells*/
+    --win-line-thickness: 20px;
+}
+
+
+.tic-board{
+    display:grid;
+    position:relative;
+    gap:var(--board-gap);
+    background-color: lightgrey;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    padding:var(--board-padding);
+    width: var(--board-aspect);
+    height: var(--board-aspect);
+    border-radius: 30px;
+    
+}
+
+
+.win-line{
+    position:absolute;
+    display: none;
+    background: white;
+    width: var(--win-line-length);
+    height: var(--win-line-thickness);
+    transform-origin:center;
+    border-radius: calc(var(--win-line-thickness)/2);
+}
+
+
+.win-line.show{
+   display:block; 
+}
+
+.win-line-0 {top: calc(var(--top-px) - var(--win-line-thickness)/2); left: calc(var(--board-padding) - var(--win-line-padding));}/*top row*/
+.win-line-1 {top: calc(var(--mid-px) - var(--win-line-thickness)/2); left: calc(var(--board-padding) - var(--win-line-padding));}/*middle row*/
+.win-line-2 {top: calc(var(--end-px) - var(--win-line-thickness)/2); left: calc(var(--board-padding) - var(--win-line-padding));}/*bottom row */
+.win-line-3 {width: var(--win-line-thickness); height: var(--win-line-length); top: var(--board-padding); left: calc(var(--top-px) - var(--win-line-thickness)/2)}/*left col*/
+.win-line-4 {width: var(--win-line-thickness); height: var(--win-line-length); top: var(--board-padding); left: calc(var(--mid-px) - var(--win-line-thickness)/2)}/*mid col*/ 
+.win-line-5 {width: var(--win-line-thickness); height: var(--win-line-length); top: var(--board-padding); left: calc(var(--end-px) - var(--win-line-thickness)/2)}/*right col*/ 
+.win-line-6 {width: var(--win-line-diag-length); top:50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg)}/*top left diag*/
+.win-line-7 {width: var(--win-line-diag-length); top:50%; left: 50%; transform: translate(-50%, -50%) rotate(135deg);}/*top right diag*/
+

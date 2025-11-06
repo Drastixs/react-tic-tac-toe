@@ -1,0 +1,29 @@
+.game-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0, 234, 255, 1) 0%, rgba(43, 186, 7, 1) 100%);
+    display:flex;
+    align-items:center;
+    flex-direction:column;
+}
+
+.game-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    font-family: monospace;
+    font-size: 40px;
+    font-weight: 800;
+    color: white;
+}
+
+
+.game-score {
+    flex: 1;
+}
+
+.turn-indicator {
+    flex: 10;
+}
